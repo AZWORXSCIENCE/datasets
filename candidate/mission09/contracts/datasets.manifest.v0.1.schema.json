@@ -1,0 +1,878 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://azworxscience.invalid/proposals/datasets.manifest.v0.1.schema.json",
+  "title": "datasets.manifest.v0.1 (Proposed Candidate Schema Fragment)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_id",
+    "schema_version",
+    "dataset_id",
+    "dataset_version",
+    "title",
+    "description",
+    "discipline",
+    "concept_ids",
+    "source_kind",
+    "schema",
+    "row_count",
+    "shape",
+    "missing_value_policy",
+    "provenance",
+    "distribution",
+    "quality",
+    "rights",
+    "privacy",
+    "scientific_limitations",
+    "citation",
+    "lifecycle"
+  ],
+  "properties": {
+    "contract_id": {
+      "const": "datasets.manifest.v0.1"
+    },
+    "schema_version": {
+      "type": "string",
+      "pattern": "^0\\.1\\.[0-9]+(-[a-z0-9.-]+)?$"
+    },
+    "dataset_id": {
+      "type": "string",
+      "pattern": "^dataset\\.[a-z][a-z0-9-]*\\.[a-z][a-z0-9-]*\\.[a-z][a-z0-9-]*$"
+    },
+    "dataset_version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[a-z0-9.-]+)?$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 200
+    },
+    "description": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 2000
+    },
+    "discipline": {
+      "type": "string",
+      "enum": [
+        "mathematics",
+        "physics",
+        "chemistry",
+        "biology",
+        "statistics",
+        "computer-science",
+        "astronomy",
+        "earth-science",
+        "artificial-intelligence",
+        "robotics",
+        "quantum",
+        "engineering",
+        "energy",
+        "materials-science",
+        "neuroscience",
+        "aerospace",
+        "interdisciplinary"
+      ]
+    },
+    "concept_ids": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*){2,}$"
+      }
+    },
+    "source_kind": {
+      "type": "string",
+      "enum": [
+        "synthetic_generated",
+        "derived_synthetic",
+        "external_catalog_reference"
+      ]
+    },
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_structure",
+        "fieldsMatch",
+        "fields"
+      ],
+      "properties": {
+        "record_structure": {
+          "type": "string",
+          "enum": [
+            "tabular_records",
+            "summary_object",
+            "time_series"
+          ]
+        },
+        "fieldsMatch": {
+          "type": "string",
+          "enum": [
+            "exact",
+            "equal"
+          ]
+        },
+        "primary_key": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "uniqueItems": true
+        },
+        "fields": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "type",
+              "unit",
+              "unit_system",
+              "nullable",
+              "description"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*$"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "integer",
+                  "number",
+                  "string",
+                  "boolean",
+                  "complex_object"
+                ]
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1
+              },
+              "unit_system": {
+                "type": "string",
+                "enum": [
+                  "SI",
+                  "UCUM",
+                  "dimensionless",
+                  "abstract_educational"
+                ]
+              },
+              "nullable": {
+                "type": "boolean"
+              },
+              "description": {
+                "type": "string",
+                "minLength": 3
+              },
+              "constraints": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "minimum": {
+                    "type": "number"
+                  },
+                  "maximum": {
+                    "type": "number"
+                  },
+                  "exclusiveMinimum": {
+                    "type": "number"
+                  },
+                  "exclusiveMaximum": {
+                    "type": "number"
+                  },
+                  "enum": {
+                    "type": "array",
+                    "minItems": 1
+                  },
+                  "pattern": {
+                    "type": "string"
+                  },
+                  "unique": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "row_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "shape": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "rows",
+        "columns"
+      ],
+      "properties": {
+        "rows": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "columns": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "missing_value_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "null_representation",
+        "allow_nonfinite"
+      ],
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "forbid",
+            "allow_null_on_nullable_fields"
+          ]
+        },
+        "null_representation": {
+          "const": "json_null"
+        },
+        "allow_nonfinite": {
+          "const": false
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "generation_method",
+        "source_repository",
+        "source_revision",
+        "source_path",
+        "generator_symbol",
+        "generator_parameters",
+        "random_seed",
+        "prng_specification",
+        "distribution_assumptions"
+      ],
+      "properties": {
+        "generation_method": {
+          "type": "string",
+          "enum": [
+            "deterministic_prng",
+            "analytical_formula",
+            "external_reference_only"
+          ]
+        },
+        "source_repository": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_revision": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "source_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "generator_symbol": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "generator_parameters": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "random_seed": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "prng_specification": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "required": [
+            "library",
+            "generator_class",
+            "method_used",
+            "cross_version_guarantee",
+            "python_version_pinned"
+          ],
+          "properties": {
+            "library": {
+              "type": "string"
+            },
+            "generator_class": {
+              "type": "string"
+            },
+            "method_used": {
+              "type": "string"
+            },
+            "cross_version_guarantee": {
+              "type": "string",
+              "enum": [
+                "cpython_guaranteed_random_only",
+                "python_minor_pinned_required",
+                "not_applicable"
+              ]
+            },
+            "python_version_pinned": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "distribution_assumptions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 5
+          }
+        },
+        "derived_from": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "dataset_id",
+              "dataset_version",
+              "sha256"
+            ],
+            "properties": {
+              "dataset_id": {
+                "type": "string"
+              },
+              "dataset_version": {
+                "type": "string"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            }
+          }
+        }
+      }
+    },
+    "distribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bytes_hosted",
+        "relative_path",
+        "serialization_format",
+        "canonicalization_profile",
+        "encoding",
+        "line_ending",
+        "byte_length",
+        "checksum"
+      ],
+      "properties": {
+        "bytes_hosted": {
+          "type": "boolean"
+        },
+        "relative_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "serialization_format": {
+          "type": "string",
+          "enum": [
+            "jsonl",
+            "json",
+            "csv",
+            "external_unhosted"
+          ]
+        },
+        "canonicalization_profile": {
+          "type": "string",
+          "enum": [
+            "azworx-jsonl-canon-v0.1",
+            "azworx-json-canon-v0.1",
+            "none"
+          ]
+        },
+        "encoding": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "utf-8-nobom",
+            null
+          ]
+        },
+        "line_ending": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "lf",
+            null
+          ]
+        },
+        "byte_length": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "checksum": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "algorithm",
+            "digest"
+          ],
+          "properties": {
+            "algorithm": {
+              "const": "sha256"
+            },
+            "digest": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "external_access": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "required": [
+            "landing_page_url",
+            "persistent_id",
+            "access_date",
+            "update_frequency",
+            "redistribution_permitted"
+          ],
+          "properties": {
+            "landing_page_url": {
+              "type": "string"
+            },
+            "persistent_id": {
+              "type": "string"
+            },
+            "access_date": {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+            },
+            "update_frequency": {
+              "type": "string"
+            },
+            "redistribution_permitted": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "splits": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "split_id",
+        "strategy",
+        "partitions",
+        "invariants"
+      ],
+      "properties": {
+        "split_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{2,80}$"
+        },
+        "strategy": {
+          "type": "string",
+          "enum": [
+            "random_index",
+            "stratified",
+            "chronological_ordered",
+            "group_disjoint",
+            "explicit_indices"
+          ]
+        },
+        "seed": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "generator_ref": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "required": [
+            "repository",
+            "revision",
+            "path",
+            "symbol"
+          ],
+          "properties": {
+            "repository": {
+              "type": "string"
+            },
+            "revision": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            "path": {
+              "type": "string"
+            },
+            "symbol": {
+              "type": "string"
+            }
+          }
+        },
+        "ordering_field": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "group_field": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "partitions": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "count",
+              "fraction"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "enum": [
+                  "train",
+                  "validation",
+                  "test"
+                ]
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "fraction": {
+                "type": "number",
+                "exclusiveMinimum": 0.0,
+                "exclusiveMaximum": 1.0
+              },
+              "indices": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "uniqueItems": true
+              },
+              "index_checksum_sha256": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            }
+          }
+        },
+        "invariants": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "disjoint_required",
+            "complete_coverage_required",
+            "duplicate_rows_forbidden",
+            "preprocessing_fit_partition"
+          ],
+          "properties": {
+            "disjoint_required": {
+              "const": true
+            },
+            "complete_coverage_required": {
+              "type": "boolean"
+            },
+            "duplicate_rows_forbidden": {
+              "type": "boolean"
+            },
+            "preprocessing_fit_partition": {
+              "const": "train_only"
+            }
+          }
+        }
+      }
+    },
+    "quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "structural_status",
+        "validation_level",
+        "duplicate_policy"
+      ],
+      "properties": {
+        "structural_status": {
+          "type": "string",
+          "enum": [
+            "NOT_RUN",
+            "PASS_STRUCTURE_ONLY",
+            "FAIL"
+          ]
+        },
+        "validation_level": {
+          "type": "string",
+          "enum": [
+            "L0",
+            "L1",
+            "L2",
+            "L3",
+            "L4"
+          ]
+        },
+        "duplicate_policy": {
+          "type": "string",
+          "enum": [
+            "forbid_exact_duplicates",
+            "allow_duplicates_documented"
+          ]
+        },
+        "validation_contract_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "rights": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "license",
+        "rights_clearance_status",
+        "redistribution_allowed",
+        "attribution_notice",
+        "ai_provenance_disclosed",
+        "human_rights_reviewer"
+      ],
+      "properties": {
+        "license": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rights_clearance_status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "verified_original",
+            "verified_upstream_retained",
+            "restricted_do_not_redistribute"
+          ]
+        },
+        "redistribution_allowed": {
+          "type": "boolean"
+        },
+        "attribution_notice": {
+          "type": "string"
+        },
+        "ai_provenance_disclosed": {
+          "type": "boolean"
+        },
+        "human_rights_reviewer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "classification",
+        "contains_personal_data",
+        "contains_biometric_or_clinical_data",
+        "privacy_review_status"
+      ],
+      "properties": {
+        "classification": {
+          "type": "string",
+          "enum": [
+            "synthetic_nonpersonal",
+            "public_nonpersonal_physical",
+            "restricted_personal_prohibited"
+          ]
+        },
+        "contains_personal_data": {
+          "const": false
+        },
+        "contains_biometric_or_clinical_data": {
+          "const": false
+        },
+        "privacy_review_status": {
+          "type": "string",
+          "enum": [
+            "synthetic_by_construction",
+            "pending_review",
+            "rejected"
+          ]
+        }
+      }
+    },
+    "scientific_limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 10
+      }
+    },
+    "citation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "creators",
+        "publisher",
+        "publication_year",
+        "resource_type_general",
+        "persistent_identifier",
+        "recommended_citation"
+      ],
+      "properties": {
+        "creators": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 2
+          }
+        },
+        "publisher": {
+          "type": "string",
+          "minLength": 2
+        },
+        "publication_year": {
+          "type": "integer",
+          "minimum": 1900,
+          "maximum": 2100
+        },
+        "resource_type_general": {
+          "const": "Dataset"
+        },
+        "persistent_identifier": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "recommended_citation": {
+          "type": "string",
+          "minLength": 10
+        }
+      }
+    },
+    "lifecycle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "supersedes_version",
+        "superseded_by_version",
+        "withdrawal_reason"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "research_candidate",
+            "draft",
+            "active",
+            "superseded",
+            "withdrawn_tombstone"
+          ]
+        },
+        "supersedes_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "superseded_by_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "withdrawal_reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

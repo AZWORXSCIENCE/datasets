@@ -1,0 +1,10 @@
+{
+  "quantum/concepts/measurement/examples.py": {
+    "revision": "78cb003a07cd86942a5d51c21a0616e503cbde4e",
+    "sha256": "b126215a806639a503b17381acb3aafcf6bbfd19aa9dd83fc98a61f43c4c16f4"
+  },
+  "robotics/concepts/virtual-sensors/examples.py": {
+    "revision": "0a743fa32c700e8148338225b2bcb9d3cd883450",
+    "sha256": "c1f4aae9cde288a15e5e5c9a6acd614747a2e5b5c59c94726da1c8a25d756c94"
+  }
+}

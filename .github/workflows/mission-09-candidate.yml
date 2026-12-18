@@ -1,0 +1,34 @@
+name: Mission 09 candidate checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: AZWORXSCIENCE/quantum
+          ref: 78cb003a07cd86942a5d51c21a0616e503cbde4e
+          path: .ci-anchors/quantum
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: AZWORXSCIENCE/robotics
+          ref: 0a743fa32c700e8148338225b2bcb9d3cd883450
+          path: .ci-anchors/robotics
+          persist-credentials: false
+      - name: Install Core-aligned structural validator
+        run: python3 -m pip install --disable-pip-version-check -r candidate/mission09/requirements.txt
+      - name: Execute candidate acceptance and regression cases
+        env:
+          AZWORX_ANCHORS: ${{ github.workspace }}/.ci-anchors
+        working-directory: candidate/mission09
+        run: python3 -B -m unittest -v

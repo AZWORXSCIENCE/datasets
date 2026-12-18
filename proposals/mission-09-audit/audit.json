@@ -1,0 +1,72 @@
+{
+  "archive_sha256": "0e264db95ed7684934e2af05f71e3fdb8381959b3cf22b470f45b75ffff8263a",
+  "files": {
+    "ACCEPTANCE_CASES.json": "0741bdd513e90fd150f3dace178a1ee421128bfa2794a5db66aa7c44fb48f035",
+    "CONTRACT_PROPOSAL.json": "a4c62240db2f7964d1ee70d8053872aea68ff7b754f1f38ca310d6387a964ade",
+    "IMPLEMENTATION_HANDOFF.md": "018a46f8fcd5f9006dab3a60890cd32fe66f6d7d5b1fa911da0632de995ad198",
+    "MANIFEST.json": "72796f6f1595c0c6356b7cf44d1d970671b3ea064662d900b462c1ff855ee9ed",
+    "REFERENCES.bib": "1a4a7b2c6653b75771861d276e8b2447d4bbcacf2d60f81cb587225d3e83ffb4",
+    "RESEARCH_REPORT.md": "911fd1711a8610ee0fd702c5baa8bdc421d78ccca61f82fd8906bb01c1c8d477",
+    "REUSE_MATRIX.json": "d63cf20e58cf825f5d8fa7f4bb48cd23d388c0f275d002f9efcf92adc9d6260d",
+    "RISK_REGISTER.md": "ca4a189313f62bed84518c91e14e05f06e514b566aa8f572e9051ca42c8c3b61",
+    "SOURCE_REGISTRY.json": "a623d2bb3cf83c87d01f94a16e90dbdd66ddfec32d9ea4b192a72f3f277025d9"
+  },
+  "cases_NOT_RUN": 18,
+  "source_registry_entries": 34,
+  "bibtex_key_parity": true,
+  "missing_case_source_keys": {},
+  "schema_checks": [
+    {
+      "contract": "datasets.manifest.v0.1",
+      "status": "EXAMPLE_ACCEPTED",
+      "errors": []
+    }
+  ],
+  "domain_probes": [
+    {
+      "id": "DS_AC01 JSONL bytes only",
+      "actual": {
+        "sha256": "b2e26bdb0983cb282cddf6a03de307149fb3c5ef487f60290d26ac1949ad482f",
+        "bytes": 228
+      },
+      "expected": {
+        "sha256": "b2e26bdb0983cb282cddf6a03de307149fb3c5ef487f60290d26ac1949ad482f",
+        "bytes": 228
+      },
+      "pass": true
+    },
+    {
+      "id": "DS_AC09 JSONL bytes only",
+      "actual": {
+        "sha256": "ddab95e41290699ed9b368cb6bfa95be799914143e367969db2dc76a2da80e1c",
+        "bytes": 210
+      },
+      "expected": {
+        "sha256": "ddab95e41290699ed9b368cb6bfa95be799914143e367969db2dc76a2da80e1c",
+        "bytes": 210
+      },
+      "pass": true
+    },
+    {
+      "id": "virtual sensor zero variance",
+      "actual": [
+        5.5,
+        5.5,
+        5.5,
+        5.5
+      ],
+      "expected": [
+        5.5,
+        5.5,
+        5.5,
+        5.5
+      ],
+      "pass": true
+    }
+  ],
+  "repository": "datasets",
+  "baseline": "83ae641c8feae9719aa4c8e9c56aa25b4a572873",
+  "status": "reserved",
+  "validation_level": "L0",
+  "license": "NOASSERTION"
+}

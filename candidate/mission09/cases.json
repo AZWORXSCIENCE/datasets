@@ -1,0 +1,720 @@
+[
+  {
+    "id": "DS_AC01",
+    "contract_id": "datasets.manifest.v0.1",
+    "category": "valid_manifest",
+    "input": {
+      "manifest": {
+        "contract_id": "datasets.manifest.v0.1",
+        "schema_version": "0.1.0-draft",
+        "dataset_id": "dataset.robotics.virtual-sensors.zero-variance-4row",
+        "dataset_version": "0.1.0",
+        "title": "Virtual Sensor Zero-Variance Deterministic 4-Sample Series",
+        "description": "Synthetic 4-sample zero-noise virtual sensor reading series with constant bias +0.5 sim_unit.",
+        "discipline": "robotics",
+        "concept_ids": [
+          "robotics.fundamentals.virtual-sensors"
+        ],
+        "source_kind": "synthetic_generated",
+        "schema": {
+          "record_structure": "time_series",
+          "fieldsMatch": "exact",
+          "primary_key": [
+            "sample_index"
+          ],
+          "fields": [
+            {
+              "name": "sample_index",
+              "type": "integer",
+              "unit": "dimensionless",
+              "unit_system": "dimensionless",
+              "nullable": false,
+              "description": "Sample index k",
+              "constraints": {
+                "minimum": 0,
+                "maximum": 499,
+                "unique": true
+              }
+            },
+            {
+              "name": "true_value",
+              "type": "number",
+              "unit": "sim_unit",
+              "unit_system": "abstract_educational",
+              "nullable": false,
+              "description": "True measurand state"
+            },
+            {
+              "name": "observed_value",
+              "type": "number",
+              "unit": "sim_unit",
+              "unit_system": "abstract_educational",
+              "nullable": false,
+              "description": "Observed virtual sensor value"
+            }
+          ]
+        },
+        "row_count": 4,
+        "shape": {
+          "rows": 4,
+          "columns": 3
+        },
+        "missing_value_policy": {
+          "mode": "forbid",
+          "null_representation": "json_null",
+          "allow_nonfinite": false
+        },
+        "provenance": {
+          "generation_method": "deterministic_prng",
+          "source_repository": "robotics",
+          "source_revision": "0a743fa32c700e8148338225b2bcb9d3cd883450",
+          "source_path": "concepts/virtual-sensors/examples.py",
+          "generator_symbol": "observe_seeded_gaussian_series",
+          "generator_parameters": {
+            "true_value": 5.0,
+            "n_samples": 4,
+            "bias": 0.5,
+            "noise_std": 0.0
+          },
+          "random_seed": 42,
+          "prng_specification": {
+            "library": "python-stdlib-random",
+            "generator_class": "random.Random",
+            "method_used": "short_circuit_zero_std",
+            "cross_version_guarantee": "not_applicable",
+            "python_version_pinned": "3.11.8"
+          },
+          "distribution_assumptions": [
+            "Additive model y = 5.0 + 0.5 + 0.0 for 4 virtual samples."
+          ]
+        },
+        "distribution": {
+          "bytes_hosted": true,
+          "relative_path": "fixtures/robotics_zero_var_4row.jsonl",
+          "serialization_format": "jsonl",
+          "canonicalization_profile": "azworx-jsonl-canon-v0.1",
+          "encoding": "utf-8-nobom",
+          "line_ending": "lf",
+          "byte_length": 228,
+          "checksum": {
+            "algorithm": "sha256",
+            "digest": "b2e26bdb0983cb282cddf6a03de307149fb3c5ef487f60290d26ac1949ad482f"
+          }
+        },
+        "splits": null,
+        "quality": {
+          "structural_status": "NOT_RUN",
+          "validation_level": "L0",
+          "duplicate_policy": "forbid_exact_duplicates"
+        },
+        "rights": {
+          "license": "NOASSERTION",
+          "rights_clearance_status": "pending",
+          "redistribution_allowed": false,
+          "attribution_notice": "AZWORXSCIENCE Mission 09 synthetic acceptance fixture specification.",
+          "ai_provenance_disclosed": true,
+          "human_rights_reviewer": null
+        },
+        "privacy": {
+          "classification": "synthetic_nonpersonal",
+          "contains_personal_data": false,
+          "contains_biometric_or_clinical_data": false,
+          "privacy_review_status": "synthetic_by_construction"
+        },
+        "scientific_limitations": [
+          "L0 synthetic classroom fixture; zero noise and no physical sensor effects."
+        ],
+        "citation": {
+          "creators": [
+            "AZWORXSCIENCE"
+          ],
+          "publisher": "AZWORXSCIENCE",
+          "publication_year": 2026,
+          "resource_type_general": "Dataset",
+          "persistent_identifier": null,
+          "recommended_citation": "AZWORXSCIENCE (2026). Virtual Sensor Zero-Variance 4-Sample Series v0.1.0."
+        },
+        "lifecycle": {
+          "status": "research_candidate",
+          "supersedes_version": null,
+          "superseded_by_version": null,
+          "withdrawal_reason": null
+        }
+      },
+      "canonical_jsonl_records": [
+        {
+          "observed_value": 5.5,
+          "sample_index": 0,
+          "true_value": 5.0
+        },
+        {
+          "observed_value": 5.5,
+          "sample_index": 1,
+          "true_value": 5.0
+        },
+        {
+          "observed_value": 5.5,
+          "sample_index": 2,
+          "true_value": 5.0
+        },
+        {
+          "observed_value": 5.5,
+          "sample_index": 3,
+          "true_value": 5.0
+        }
+      ]
+    },
+    "expected": {
+      "status": "PASS_STRUCTURE_ONLY",
+      "exit_code": 0,
+      "computed_sha256": "b2e26bdb0983cb282cddf6a03de307149fb3c5ef487f60290d26ac1949ad482f",
+      "computed_byte_length": 228,
+      "verified_rows": 4
+    },
+    "abs_tol": 1e-12,
+    "rel_tol": 1e-12
+  },
+  {
+    "id": "DS_AC02",
+    "contract_id": "datasets.manifest.v0.1",
+    "category": "missing_required_metadata",
+    "input": {
+      "manifest_mutation": "Remove top-level required keys 'provenance' and 'rights' from DS_AC01 manifest."
+    },
+    "expected_error": {
+      "exit_code": 1,
+      "error_code": "E_MANIFEST_SCHEMA_VIOLATION",
+      "missing_fields": [
+        "provenance",
+        "rights"
+      ]
+    }
+  },
+  {
+    "id": "DS_AC03",
+    "contract_id": "datasets.manifest.v0.1",
+    "category": "invalid_data_types",
+    "input": {
+      "manifest_base": "DS_AC01",
+      "record_override": {
+        "observed_value": "5.5",
+        "sample_index": true,
+        "true_value": 5.0
+      }
+    },
+    "expected_error": {
+      "exit_code": 1,
+      "error_code": "E_RECORD_TYPE_OR_CONSTRAINT_MISMATCH"
+    }
+  },
+  {
+    "id": "DS_AC04",
+    "contract_id": "datasets.manifest.v0.1",
+    "category": "schema_mismatch",
+    "input": {
+      "manifest_base": "DS_AC01",
+      "fieldsMatch": "exact",
+      "record_override": {
+        "sample_index": 0,
+        "sensor_val": 5.5,
+        "true_value": 5.0
+      }
+    },
+    "expected_error": {
+      "exit_code": 1,
+      "error_code": "E_RECORD_SCHEMA_MISMATCH"
+    }
+  },
+  {
+    "id": "DS_AC05",
+    "contract_id": "datasets.manifest.v0.1",
+    "category": "scientific_unit_mismatch",
+    "input": {
+      "manifest_base": "DS_AC01",
+      "field_unit_override": {
+        "name": "observed_value",
+        "unit": "sim_unit",
+        "unit_system": "SI"
+      }
+    },
+    "expected_error": {
+      "exit_code": 1,
+      "error_code": "E_UNIT_INVALID_OR_MISMATCH"
+    }
+  },
+  {
+    "id": "DS_AC06",
+    "contract_id": "datasets.manifest.v0.1",
+    "category": "incorrect_row_count",
+    "input": {
+      "manifest_base": "DS_AC01",
+      "declared_row_count": 6,
+      "declared_shape": {
+        "rows": 6,
+        "columns": 3
+      },
+      "actual_record_count": 4
+    },
+    "expected_error": {
+      "exit_code": 1,
+      "error_code": "E_ROW_COUNT_OR_SHAPE_MISMATCH"
+    }
+  },
+  {
+    "id": "DS_AC07",
+    "contract_id": "datasets.manifest.v0.1",
+    "category": "missing_value_policy_violation",
+    "input": {
+      "manifest_base": "DS_AC01",
+      "missing_value_policy": {
+        "mode": "forbid",
+        "null_representation": "json_null",
+        "allow_nonfinite": false
+      },
+      "record_override": {
+        "observed_value": null,
+        "sample_index": 2,
+        "true_value": 5.0
+      }
+    },
+    "expected_error": {
+      "exit_code": 1,
+      "error_code": "E_MISSING_VALUE_POLICY_VIOLATION"
+    }
+  },
+  {
+    "id": "DS_AC08",
+    "contract_id": "datasets.manifest.v0.1",
+    "category": "nonfinite_numeric_values",
+    "input": {
+      "manifest_base": "DS_AC01",
+      "raw_payload_utf8": "{\"observed_value\":NaN,\"sample_index\":0,\"true_value\":5.0}\n{\"observed_value\":Infinity,\"sample_index\":1,\"true_value\":5.0}\n"
+    },
+    "expected_error": {
+      "exit_code": 1,
+      "error_code": "E_JSON_NONFINITE_NUMBER"
+    }
+  },
+  {
+    "id": "DS_AC09",
+    "contract_id": "datasets.manifest.v0.1",
+    "category": "deterministic_synthetic_generation",
+    "input": {
+      "dataset_id": "dataset.quantum.measurement.z-basis-plus-100shots",
+      "dataset_version": "0.1.0",
+      "provenance": {
+        "generation_method": "deterministic_prng",
+        "source_repository": "quantum",
+        "source_revision": "78cb003a07cd86942a5d51c21a0616e503cbde4e",
+        "source_path": "concepts/measurement/examples.py",
+        "generator_symbol": "simulate_measurement_shots",
+        "generator_parameters": {
+          "state": [
+            {
+              "real": 0.7071067811865475,
+              "imag": 0.0
+            },
+            {
+              "real": 0.7071067811865475,
+              "imag": 0.0
+            }
+          ],
+          "basis_states": [
+            [
+              {
+                "real": 1.0,
+                "imag": 0.0
+              },
+              {
+                "real": 0.0,
+                "imag": 0.0
+              }
+            ],
+            [
+              {
+                "real": 0.0,
+                "imag": 0.0
+              },
+              {
+                "real": 1.0,
+                "imag": 0.0
+              }
+            ]
+          ],
+          "num_shots": 100
+        },
+        "random_seed": 42,
+        "prng_specification": {
+          "library": "python-stdlib-random",
+          "generator_class": "random.Random",
+          "method_used": "random",
+          "cross_version_guarantee": "cpython_guaranteed_random_only",
+          "python_version_pinned": "3.11.8"
+        }
+      },
+      "canonical_jsonl_records": [
+        {
+          "basis_label": "0",
+          "count": 50,
+          "empirical_frequency": 0.5,
+          "outcome_index": 0,
+          "theoretical_probability": 0.5
+        },
+        {
+          "basis_label": "1",
+          "count": 50,
+          "empirical_frequency": 0.5,
+          "outcome_index": 1,
+          "theoretical_probability": 0.5
+        }
+      ]
+    },
+    "expected": {
+      "status": "PASS_STRUCTURE_ONLY",
+      "exit_code": 0,
+      "computed_sha256": "ddab95e41290699ed9b368cb6bfa95be799914143e367969db2dc76a2da80e1c",
+      "computed_byte_length": 210,
+      "sum_counts": 100,
+      "sum_empirical_frequencies": 1.0
+    },
+    "abs_tol": 1e-12,
+    "rel_tol": 1e-12
+  },
+  {
+    "id": "DS_AC10",
+    "contract_id": "datasets.manifest.v0.1",
+    "category": "checksum_mismatch",
+    "input": {
+      "manifest_base": "DS_AC01",
+      "recorded_sha256": "b2e26bdb0983cb282cddf6a03de307149fb3c5ef487f60290d26ac1949ad482f",
+      "tampered_record_index_0": {
+        "observed_value": 5.500001,
+        "sample_index": 0,
+        "true_value": 5.0
+      }
+    },
+    "expected_error": {
+      "exit_code": 1,
+      "error_code": "E_CHECKSUM_MISMATCH"
+    }
+  },
+  {
+    "id": "DS_AC11",
+    "contract_id": "datasets.manifest.v0.1",
+    "category": "overlapping_dataset_splits",
+    "input": {
+      "dataset_id": "dataset.artificial-intelligence.machine-learning.binary-10row",
+      "row_count": 10,
+      "checksum_sha256": "139810c785fb4e9a7cdb516955f5eba6835e21d4ad595c421f0109a3fc338f7c",
+      "splits": {
+        "split_id": "split-bad-overlap-v1",
+        "strategy": "random_index",
+        "seed": 42,
+        "partitions": [
+          {
+            "name": "train",
+            "count": 8,
+            "fraction": 0.8,
+            "indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              8
+            ]
+          },
+          {
+            "name": "test",
+            "count": 2,
+            "fraction": 0.2,
+            "indices": [
+              3,
+              7
+            ]
+          }
+        ],
+        "invariants": {
+          "disjoint_required": true,
+          "complete_coverage_required": true,
+          "duplicate_rows_forbidden": true,
+          "preprocessing_fit_partition": "train_only"
+        }
+      }
+    },
+    "expected_error": {
+      "exit_code": 1,
+      "error_code": "E_SPLIT_OVERLAP_OR_COVERAGE_ERROR"
+    }
+  },
+  {
+    "id": "DS_AC12",
+    "contract_id": "datasets.manifest.v0.1",
+    "category": "duplicate_records",
+    "input": {
+      "dataset_id": "dataset.statistics.sampling.stratified-biomass-6row",
+      "duplicate_policy": "forbid_exact_duplicates",
+      "canonical_jsonl_records": [
+        {
+          "biomass": 19.5,
+          "plot_id": "P001",
+          "stratum": "lowland"
+        },
+        {
+          "biomass": 19.5,
+          "plot_id": "P001",
+          "stratum": "lowland"
+        }
+      ]
+    },
+    "expected_error": {
+      "exit_code": 1,
+      "error_code": "E_DUPLICATE_RECORD_DETECTED"
+    }
+  },
+  {
+    "id": "DS_AC13",
+    "contract_id": "datasets.manifest.v0.1",
+    "category": "missing_source_provenance",
+    "input": {
+      "manifest_base": "DS_AC01",
+      "source_kind": "synthetic_generated",
+      "provenance_override": {
+        "generation_method": "deterministic_prng",
+        "source_revision": null,
+        "random_seed": null
+      }
+    },
+    "expected_error": {
+      "exit_code": 1,
+      "error_code": "E_PROVENANCE_INCOMPLETE"
+    }
+  },
+  {
+    "id": "DS_AC14",
+    "contract_id": "datasets.manifest.v0.1",
+    "category": "unverified_rights",
+    "input": {
+      "manifest_base": "DS_AC01",
+      "rights_override": {
+        "license": "CC0-1.0",
+        "rights_clearance_status": "pending",
+        "redistribution_allowed": true,
+        "attribution_notice": "",
+        "ai_provenance_disclosed": true,
+        "human_rights_reviewer": null
+      }
+    },
+    "expected_error": {
+      "exit_code": 1,
+      "error_code": "E_RIGHTS_UNVERIFIED_OR_PREMATURE_LICENSE"
+    }
+  },
+  {
+    "id": "DS_AC15",
+    "contract_id": "datasets.manifest.v0.1",
+    "category": "restricted_or_private_data_classification",
+    "input": {
+      "manifest_base": "DS_AC01",
+      "privacy_override": {
+        "classification": "restricted_personal_prohibited",
+        "contains_personal_data": true,
+        "contains_biometric_or_clinical_data": false,
+        "privacy_review_status": "rejected"
+      }
+    },
+    "expected_error": {
+      "exit_code": 1,
+      "error_code": "E_PRIVACY_POLICY_PROHIBITED"
+    }
+  },
+  {
+    "id": "DS_AC16",
+    "contract_id": "datasets.manifest.v0.1",
+    "category": "dataset_version_mismatch",
+    "input": {
+      "existing_registry_record": {
+        "dataset_id": "dataset.statistics.sampling.stratified-biomass-6row",
+        "dataset_version": "0.1.0",
+        "checksum_sha256": "d97a4207d501205905f13bf05cbfd500fd1d7917d13d482415f53afdcd249ab4"
+      },
+      "candidate_manifest_record": {
+        "dataset_id": "dataset.statistics.sampling.stratified-biomass-6row",
+        "dataset_version": "0.1.0",
+        "checksum_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    "expected_error": {
+      "exit_code": 1,
+      "error_code": "E_VERSION_IMMUTABILITY_VIOLATION"
+    }
+  },
+  {
+    "id": "DS_AC17",
+    "contract_id": "datasets.manifest.v0.1",
+    "category": "ordered_observation_temporal_leakage",
+    "input": {
+      "manifest_base": "DS_AC01",
+      "schema_record_structure": "time_series",
+      "splits": {
+        "split_id": "split-bad-random-ts-v1",
+        "strategy": "random_index",
+        "seed": 42,
+        "ordering_field": null,
+        "partitions": [
+          {
+            "name": "train",
+            "count": 3,
+            "fraction": 0.75,
+            "indices": [
+              0,
+              2,
+              3
+            ]
+          },
+          {
+            "name": "test",
+            "count": 1,
+            "fraction": 0.25,
+            "indices": [
+              1
+            ]
+          }
+        ],
+        "invariants": {
+          "disjoint_required": true,
+          "complete_coverage_required": true,
+          "duplicate_rows_forbidden": true,
+          "preprocessing_fit_partition": "train_only"
+        }
+      }
+    },
+    "expected_error": {
+      "exit_code": 1,
+      "error_code": "E_TEMPORAL_LEAKAGE_VIOLATION"
+    }
+  },
+  {
+    "id": "DS_AC18",
+    "contract_id": "datasets.manifest.v0.1",
+    "category": "valid_external_catalog_metadata_only",
+    "input": {
+      "manifest": {
+        "contract_id": "datasets.manifest.v0.1",
+        "schema_version": "0.1.0-draft",
+        "dataset_id": "dataset.earth-science.weather-climate.noaa-ghcnh-ref",
+        "dataset_version": "1.0.0",
+        "title": "NOAA NCEI Global Historical Climatology Network-Hourly (GHCNh) — Catalog Reference Only",
+        "description": "Metadata-only catalog pointer to NOAA NCEI GHCNh Version 1 hourly synoptic station records (1750-present). Zero external bytes hosted or redistributed.",
+        "discipline": "earth-science",
+        "concept_ids": [
+          "earth-science.atmosphere.weather-climate"
+        ],
+        "source_kind": "external_catalog_reference",
+        "schema": {
+          "record_structure": "time_series",
+          "fieldsMatch": "equal",
+          "primary_key": null,
+          "fields": [
+            {
+              "name": "time_interval_seconds",
+              "type": "integer",
+              "unit": "s",
+              "unit_system": "SI",
+              "nullable": false,
+              "description": "Declared nominal hourly temporal resolution (3600 s) from NOAA NCEI GHCNh ISO metadata."
+            }
+          ]
+        },
+        "row_count": null,
+        "shape": null,
+        "missing_value_policy": {
+          "mode": "allow_null_on_nullable_fields",
+          "null_representation": "json_null",
+          "allow_nonfinite": false
+        },
+        "provenance": {
+          "generation_method": "external_reference_only",
+          "source_repository": null,
+          "source_revision": null,
+          "source_path": null,
+          "generator_symbol": null,
+          "generator_parameters": null,
+          "random_seed": null,
+          "prng_specification": null,
+          "distribution_assumptions": [
+            "Authoritative external observational archive maintained by NOAA NCEI; rolling temporal extent 1750-01-01 to Present requires explicit subset citation."
+          ]
+        },
+        "distribution": {
+          "bytes_hosted": false,
+          "relative_path": null,
+          "serialization_format": "external_unhosted",
+          "canonicalization_profile": "none",
+          "encoding": null,
+          "line_ending": null,
+          "byte_length": null,
+          "checksum": {
+            "algorithm": "sha256",
+            "digest": null
+          },
+          "external_access": {
+            "landing_page_url": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ncdc:C01688",
+            "persistent_id": "https://doi.org/10.25921/jp3d-3v19",
+            "access_date": "2026-12-17",
+            "update_frequency": "continuous_rolling_to_present",
+            "redistribution_permitted": false
+          }
+        },
+        "splits": null,
+        "quality": {
+          "structural_status": "NOT_RUN",
+          "validation_level": "L0",
+          "duplicate_policy": "allow_duplicates_documented"
+        },
+        "rights": {
+          "license": "NOASSERTION",
+          "rights_clearance_status": "pending",
+          "redistribution_allowed": false,
+          "attribution_notice": "Upstream metadata declares SPDX CC0-1.0 by NOAA NCEI with no warranty; AZWORXSCIENCE holds NOASSERTION pending work-specific human clearance and does not redistribute bytes.",
+          "ai_provenance_disclosed": true,
+          "human_rights_reviewer": null
+        },
+        "privacy": {
+          "classification": "public_nonpersonal_physical",
+          "contains_personal_data": false,
+          "contains_biometric_or_clinical_data": false,
+          "privacy_review_status": "pending_review"
+        },
+        "scientific_limitations": [
+          "Metadata-only catalog reference; external archive is mutable ('to Present') and carries NOAA NCEI no-warranty disclaimers."
+        ],
+        "citation": {
+          "creators": [
+            "Menne, Matthew J.",
+            "NOAA National Centers for Environmental Information"
+          ],
+          "publisher": "NOAA National Centers for Environmental Information",
+          "publication_year": 2023,
+          "resource_type_general": "Dataset",
+          "persistent_identifier": "https://doi.org/10.25921/jp3d-3v19",
+          "recommended_citation": "Menne, Matthew J. et al. (2023). Global Historical Climatology Network-Hourly (GHCNh). NOAA NCEI. https://doi.org/10.25921/jp3d-3v19."
+        },
+        "lifecycle": {
+          "status": "research_candidate",
+          "supersedes_version": null,
+          "superseded_by_version": null,
+          "withdrawal_reason": null
+        }
+      }
+    },
+    "expected": {
+      "status": "PASS_STRUCTURE_ONLY",
+      "exit_code": 0,
+      "bytes_hosted": false,
+      "redistribution_allowed": false
+    }
+  }
+]
